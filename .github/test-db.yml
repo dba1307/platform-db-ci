@@ -1,0 +1,25 @@
+name: Test Postgres Image
+
+on: [push]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-db:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Download repo files
+        uses: actions/checkout@v4
+
+      - name: 2. Build custom Postgres image
+        run: docker build -t my-test-db:1.0 .
+
+      - name: 3. Start database container
+        run: |
+          docker run -d --name ci-postgres -e POSTGRES_PASSWORD=pass my-test-db:1.0
+          sleep 5
+
+      - name: 4. Verify table exists
+        run: docker exec ci-postgres psql -U postgres -c "SELECT * FROM platform_audit;"
