@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com
+    repoURL: https://github.com/dba1307/platform-db-ci
     targetRevision: main
     path: charts/postgres-platform
     helm:
