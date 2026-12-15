@@ -1,0 +1,8 @@
+dbName: platform_helm
+dbUser: postgres
+dbPassword: helm_secret_password
+image:
+  repository: postgres
+  tag: "16"
+storage:
+  size: 1Gi

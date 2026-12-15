@@ -1,0 +1,23 @@
+name: Helm Chart CI
+
+on:
+  push:
+    paths:
+      - 'charts/**'
+      - '.github/workflows/helm-ci.yml'
+  pull_request:
+    paths:
+      - 'charts/**'
+
+permissions:
+  contents: read
+
+jobs:
+  lint-helm:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Lint Helm Chart
+        run: helm lint ./charts/postgres-platform
