@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: orders-postgres
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/dba1307/platform-db-ci
+    targetRevision: main
+    path: charts/postgres-platform
+    helm:
+      releaseName: orders
+      parameters:
+        - name: dbName
+          value: orders_db
+        - name: image.tag
+          value: "17"
+        - name: storage.size
+          value: 2Gi
+  destination:
+    name: in-cluster
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
