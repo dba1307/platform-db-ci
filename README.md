@@ -106,7 +106,7 @@ EOF
 ### 2. Install Argo CD
 ```bash
 kubectl create namespace argocd
-kubectl apply -n argocd --server-side --force-conflicts -f https://githubusercontent.com
+kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
 ```
 
 ### 3. Bootstrap GitOps Applications
